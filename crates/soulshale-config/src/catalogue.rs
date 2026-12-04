@@ -65,13 +65,11 @@ rules! {
         /// calibration of about 10 to 40 ms, cached in `cache/hardware.toml` and measured again
         /// when the CPU, the cores or the limits change) and combines it with the cores, the
         /// CPU quota, the steal time and the memory. On weak hardware (a Raspberry Pi, a small
-        /// VPS, one core, less than 1.5 GiB) it lowers the defaults the operator did not set
-        /// in `soulshale.toml` or an environment variable: view distance at most 8, simulation
-        /// distance at most 6, `performance.chunks.max-jobs` 16 and `packet-recompression` 0,
-        /// `network.compression-level` 2, the activation ranges to three quarters,
-        /// `performance.mobs.path-nodes-per-tick` at most 20000, `storage.autosave.tick-budget`
-        /// 250, `pregen.max-chunks-in-flight` 16, and it turns the overload regulator on
-        /// (`performance.overload` `tick-millis` 45, `memory-percent` 85). The startup log
+        /// VPS, one core, less than 1.5 GiB) it changes the defaults the operator did not set
+        /// in `soulshale.toml` or an environment variable, without capping anything while the
+        /// server has headroom: `network.compression-level` 2, and it turns the overload
+        /// regulator on (`performance.overload` `tick-millis` 45, `memory-percent` 85), which
+        /// sheds load only while ticks are slow or memory is short. The startup log
         /// names the class and every change. Normal and strong hardware keep the profile.
         hardware: HardwareRules = "performance.hardware" {
             /// Adapts the defaults to weak hardware. `false` (the `vanilla` and `technical`

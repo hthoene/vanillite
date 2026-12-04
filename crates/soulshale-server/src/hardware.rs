@@ -101,10 +101,8 @@ impl Hardware {
         if self.class != HardwareClass::Weak || !adapts(config) {
             return Vec::new();
         }
-        let view = i64::from(config.properties.view_distance);
-        let simulation = i64::from(config.properties.simulation_distance);
         let mut changes = Vec::new();
-        for (key, change) in weak_changes(view, simulation) {
+        for (key, change) in weak_changes() {
             match config.adapt_default(key, change) {
                 Ok(Some((old, new))) => changes.push(format!("{key} {old} -> {new}")),
                 Ok(None) => {}
@@ -169,52 +167,16 @@ fn classify(score: u32, cores: f64, memory: Option<u64>) -> HardwareClass {
 /// A change of one default: the current value to the new one (`None` keeps it).
 type Change = Box<dyn Fn(&toml::Value) -> Option<toml::Value>>;
 
-/// The defaults weak hardware lowers, with the view and simulation distance of
-/// `server.properties` (what `"vanilla"` stands for).
-fn weak_changes(view: i64, simulation: i64) -> Vec<(&'static str, Change)> {
-    let mut changes: Vec<(&'static str, Change)> = vec![
-        ("performance.distances.view-distance", or_cap(view, 8)),
-        (
-            "performance.distances.simulation-distance",
-            or_cap(simulation, 6),
-        ),
-        ("performance.chunks.max-jobs", or_cap(i64::MAX, 16)),
-        (
-            "performance.chunks.packet-recompression",
-            Box::new(|v| set_int(v, 0)),
-        ),
+/// The defaults weak hardware changes. Nothing is capped while the server has headroom: only
+/// the cheaper packet compression is static, the rest turns on the load-based regulator
+/// (`performance.overload`), which sheds work only while ticks are slow or memory is short and
+/// gives it back once they are not.
+fn weak_changes() -> Vec<(&'static str, Change)> {
+    vec![
         ("network.compression-level", or_cap(4, 2)),
-        (
-            "performance.mobs.path-nodes-per-tick",
-            Box::new(|v| match v.as_integer() {
-                Some(n) if n == 0 || n > 20_000 => Some(toml::Value::Integer(20_000)),
-                _ => None,
-            }),
-        ),
-        ("storage.autosave.tick-budget", or_cap(i64::MAX, 250)),
-        ("pregen.max-chunks-in-flight", or_cap(i64::MAX, 16)),
         ("performance.overload.tick-millis", or_set(45)),
         ("performance.overload.memory-percent", or_set(85)),
-    ];
-    for key in [
-        "performance.activation-range.animals",
-        "performance.activation-range.monsters",
-        "performance.activation-range.raiders",
-        "performance.activation-range.misc",
-        "performance.activation-range.water",
-        "performance.activation-range.villagers",
-        "performance.activation-range.flying",
-    ] {
-        // 0 = always active (Vanilla) stays.
-        changes.push((
-            key,
-            Box::new(|v| match v.as_integer() {
-                Some(n) if n > 0 => Some(toml::Value::Integer((n * 3 / 4).max(1))),
-                _ => None,
-            }),
-        ));
-    }
-    changes
+    ]
 }
 
 /// At most `max`; a word (`"vanilla"`, `"disabled"`, `"auto"`) stands for `word`.
@@ -228,10 +190,6 @@ fn or_cap(word: i64, max: i64) -> Change {
 /// `value` where the rule is off (`"disabled"`); a number stays.
 fn or_set(value: i64) -> Change {
     Box::new(move |v| v.is_str().then_some(toml::Value::Integer(value)))
-}
-
-fn set_int(v: &toml::Value, value: i64) -> Option<toml::Value> {
-    (v.as_integer() != Some(value)).then_some(toml::Value::Integer(value))
 }
 
 /// The cached core score for this hardware, or a new measurement; with where it comes from.
