@@ -30,9 +30,9 @@ jobs:
     name: Format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The pinned toolchain (rust-toolchain.toml) from the cache: faster than rustup's download.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.rustup/toolchains/1.*
@@ -48,9 +48,9 @@ jobs:
     name: Clippy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The pinned toolchain (rust-toolchain.toml) from the cache: faster than rustup's download.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.rustup/toolchains/1.*
@@ -61,7 +61,7 @@ jobs:
       # and the older ones of soulshale-multiversion, restored instead of extracted again (about
       # 2.5 min per job). Only the codegen job saves it: it extracts every pinned version, so the
       # entry is complete (a job that saved first could leave the older versions out).
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/soulshale/vanilla-data
           key: vanilla-data-v2-${{ hashFiles('data/**/version.toml', 'tools/extractor/src/**/*.java', 'crates/soulshale-datagen/src/**') }}
@@ -84,9 +84,9 @@ jobs:
       SCCACHE_GHA_ENABLED: "true"
       RUSTC_WRAPPER: sccache
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The pinned toolchain (rust-toolchain.toml) from the cache: faster than rustup's download.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.rustup/toolchains/1.*
@@ -97,7 +97,7 @@ jobs:
       # and the older ones of soulshale-multiversion, restored instead of extracted again (about
       # 2.5 min per job). Only the codegen job saves it: it extracts every pinned version, so the
       # entry is complete (a job that saved first could leave the older versions out).
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/soulshale/vanilla-data
           key: vanilla-data-v2-${{ hashFiles('data/**/version.toml', 'tools/extractor/src/**/*.java', 'crates/soulshale-datagen/src/**') }}
@@ -112,7 +112,7 @@ jobs:
           version: v0.19.0
       # The Vanilla data pack the tests extract from the pinned server jar. After rust-cache so
       # that its post step saves before rust-cache cleans target/ (which drops this directory).
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target/vanilla-cache
           key: vanilla-pack-${{ hashFiles('data/vanilla/version.toml') }}
@@ -121,7 +121,7 @@ jobs:
           tool: cargo-nextest
       - name: Tests
         run: cargo nextest run --workspace --exclude soulshale-worldgen --exclude soulshale-game --exclude soulshale-world --exclude soulshale-test --all-features --locked --profile ci --no-tests=warn
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: junit
@@ -138,9 +138,9 @@ jobs:
       SCCACHE_GHA_ENABLED: "true"
       RUSTC_WRAPPER: sccache
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The pinned toolchain (rust-toolchain.toml) from the cache: faster than rustup's download.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.rustup/toolchains/1.*
@@ -151,7 +151,7 @@ jobs:
       # and the older ones of soulshale-multiversion, restored instead of extracted again (about
       # 2.5 min per job). Only the codegen job saves it: it extracts every pinned version, so the
       # entry is complete (a job that saved first could leave the older versions out).
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/soulshale/vanilla-data
           key: vanilla-data-v2-${{ hashFiles('data/**/version.toml', 'tools/extractor/src/**/*.java', 'crates/soulshale-datagen/src/**') }}
@@ -166,7 +166,7 @@ jobs:
           version: v0.19.0
       # The Vanilla data pack the tests extract from the pinned server jar. After rust-cache so
       # that its post step saves before rust-cache cleans target/ (which drops this directory).
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target/vanilla-cache
           key: vanilla-pack-${{ hashFiles('data/vanilla/version.toml') }}
@@ -177,7 +177,7 @@ jobs:
         run: >-
           cargo nextest run -p soulshale-game -p soulshale-world --all-features --locked --profile ci
           --no-tests=warn --partition slice:${{ matrix.slice }}/2
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: junit-game-${{ matrix.slice }}
@@ -205,9 +205,9 @@ jobs:
       RUSTC_WRAPPER: sccache
       SOULSHALE_SCENARIO_SHARD: ${{ matrix.shard }}/3
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The pinned toolchain (rust-toolchain.toml) from the cache: faster than rustup's download.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.rustup/toolchains/1.*
@@ -218,7 +218,7 @@ jobs:
       # and the older ones of soulshale-multiversion, restored instead of extracted again (about
       # 2.5 min per job). Only the codegen job saves it: it extracts every pinned version, so the
       # entry is complete (a job that saved first could leave the older versions out).
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/soulshale/vanilla-data
           key: vanilla-data-v2-${{ hashFiles('data/**/version.toml', 'tools/extractor/src/**/*.java', 'crates/soulshale-datagen/src/**') }}
@@ -233,7 +233,7 @@ jobs:
           version: v0.19.0
       # The Vanilla data pack the tests extract from the pinned server jar. After rust-cache so
       # that its post step saves before rust-cache cleans target/ (which drops this directory).
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target/vanilla-cache
           key: vanilla-pack-${{ hashFiles('data/vanilla/version.toml') }}
@@ -247,7 +247,7 @@ jobs:
         run: >-
           cargo nextest run -p soulshale-test --all-features --locked --profile ci --no-tests=warn
           --config 'profile.dev.package.soulshale-world.opt-level=1' -E '${{ matrix.filter }}'
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: junit-parity-${{ matrix.shard }}
@@ -260,9 +260,9 @@ jobs:
       SCCACHE_GHA_ENABLED: "true"
       RUSTC_WRAPPER: sccache
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The pinned toolchain (rust-toolchain.toml) from the cache: faster than rustup's download.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.rustup/toolchains/1.*
@@ -272,7 +272,7 @@ jobs:
       # The Vanilla data the build extracts from Mojang's server jars (#213). This job saves the
       # entry the other jobs restore: `cargo xtask codegen --check` extracts the current and every
       # older pinned version, so the entry is complete.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/soulshale/vanilla-data
           key: vanilla-data-v2-${{ hashFiles('data/**/version.toml', 'tools/extractor/src/**/*.java', 'crates/soulshale-datagen/src/**') }}
@@ -287,7 +287,7 @@ jobs:
           version: v0.19.0
       # The Vanilla data pack the tests extract from the pinned server jar. After rust-cache so
       # that its post step saves before rust-cache cleans target/ (which drops this directory).
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target/vanilla-cache
           key: vanilla-pack-${{ hashFiles('data/vanilla/version.toml') }}
@@ -318,9 +318,9 @@ jobs:
       SCCACHE_GHA_ENABLED: "true"
       RUSTC_WRAPPER: sccache
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The pinned toolchain (rust-toolchain.toml) from the cache: faster than rustup's download.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.rustup/toolchains/1.*
@@ -331,7 +331,7 @@ jobs:
       # and the older ones of soulshale-multiversion, restored instead of extracted again (about
       # 2.5 min per job). Only the codegen job saves it: it extracts every pinned version, so the
       # entry is complete (a job that saved first could leave the older versions out).
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/soulshale/vanilla-data
           key: vanilla-data-v2-${{ hashFiles('data/**/version.toml', 'tools/extractor/src/**/*.java', 'crates/soulshale-datagen/src/**') }}
@@ -344,7 +344,7 @@ jobs:
       - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
         with:
           version: v0.19.0
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target/vanilla-cache
           key: vanilla-pack-${{ hashFiles('data/vanilla/version.toml') }}
@@ -355,7 +355,7 @@ jobs:
         run: >-
           cargo nextest run -p soulshale-worldgen --all-features --locked --profile ci --no-tests=warn
           -E '${{ matrix.filter }}'
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: junit-worldgen-${{ matrix.part }}
@@ -365,9 +365,9 @@ jobs:
     name: Dependencies (cargo-deny)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The pinned toolchain (rust-toolchain.toml) from the cache: faster than rustup's download.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.rustup/toolchains/1.*
